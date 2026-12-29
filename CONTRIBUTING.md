@@ -1,10 +1,10 @@
-# Contributing to yorc-duckdb
+# Contributing to duckdb-yorc
 
 Keep pull requests small and tested: every behavior change needs a test.
 
 Commits must be authored as `mgbilby
 <21131327+mgbilby@users.noreply.github.com>`; commits to the production
-repositories (`mgbilby/yorc-duckdb`, `duckdb/community-extensions`) must not
+repositories (`mgbilby/duckdb-yorc`, `duckdb/community-extensions`) must not
 carry agent or tool attribution of any kind.
 
 ## First build
@@ -13,7 +13,7 @@ DuckDB's extension build system is vendored as submodules (`duckdb/`,
 `extension-ci-tools/`, both pinned to v1.5.6):
 
 ```sh
-git clone --recurse-submodules https://github.com/mgbilby/yorc-duckdb
+git clone --recurse-submodules https://github.com/mgbilby/duckdb-yorc
 # or, in an existing clone:
 git submodule update --init --recursive
 

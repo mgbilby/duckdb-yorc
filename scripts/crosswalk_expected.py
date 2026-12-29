@@ -6,13 +6,13 @@
 For each `*.xml` in SAMPLES_DIR (reference/orcid-model/record_3.0/samples/
 write_samples), writes OUT_DIR/<stem>.xml and OUT_DIR/<stem>.json: the bytes
 yorc-rs writes for that sample as a document (`xml::to_string` /
-`json::to_string` of what `xml::from_str` reads), which is what yorc-duckdb's writers must emit in
+`json::to_string` of what `xml::from_str` reads), which is what duckdb-yorc's writers must emit in
 crosswalk mode (SET orcid_crosswalk = true) for the same item read back from
 its rows. With --check, compares instead and exits 1 on a difference.
 
 This is a model of yorc-rs's rules, not yorc-rs: the authoritative
 comparison is the cross-implementation check (BENCHMARKS.md, "Parity"), which
-compares yorc-duckdb's crosswalk output with the real Rust (and Zig) output. The rules, with their source:
+compares duckdb-yorc's crosswalk output with the real Rust (and Zig) output. The rules, with their source:
 
 - The element tree is the sample's, in document order, comments dropped,
   text trimmed of XML white space, `xsi:` attributes and namespace
@@ -21,7 +21,7 @@ compares yorc-duckdb's crosswalk output with the real Rust (and Zig) output. The
   that its written document has exactly this canonical form
   (tests/support/mod.rs, `canonical`), children in order. No write sample
   carries a field ORCID sets itself (source, dates, path, display index),
-  which yorc-duckdb's writers leave out.
+  which duckdb-yorc's writers leave out.
 - XML (src/xml/write.rs, module docs and the `Xml` emitter): the declaration
   and LF; two spaces per level; the prefix of each element is the last
   segment of its namespace URI (http://www.orcid.org/ns/<prefix>); every

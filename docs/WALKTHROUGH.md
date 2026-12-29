@@ -6,7 +6,7 @@ a goal, the SQL, and the output to expect. Everything runs in the DuckDB
 command-line shell, on files that ship with this package. No Jupyter, Python or network is needed
 (cell 9, the one network step, is shown but not run).
 
-yorc-duckdb is an independent open-source project, not affiliated with, endorsed by or sponsored by ORCID, Inc.; it does not provide access to the ORCID Sandbox or the ORCID Member API, and makes no requests to ORCID.
+duckdb-yorc is an independent open-source project, not affiliated with, endorsed by or sponsored by ORCID, Inc.; it does not provide access to the ORCID Sandbox or the ORCID Member API, and makes no requests to ORCID.
 
 Run all the cells at once from the package root:
 

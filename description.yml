@@ -2,7 +2,7 @@
 # extensions/yorc/description.yml in that repository when submitting a release.
 #
 # Before submitting: replace REPLACE_WITH_COMMIT_SHA with the full 40-character
-# SHA of the tagged release commit in mgbilby/yorc-duckdb
+# SHA of the tagged release commit in mgbilby/duckdb-yorc
 # (`git rev-parse v0.1.0^{commit}`). The registry builds exactly that commit.
 extension:
   name: yorc
@@ -19,7 +19,7 @@ extension:
   # excluded_platforms: "windows_amd64_mingw"
 
 repo:
-  github: mgbilby/yorc-duckdb
+  github: mgbilby/duckdb-yorc
   ref: REPLACE_WITH_COMMIT_SHA   # placeholder: SHA of the v0.1.0 tag commit
   # ref_next: the commit the registry builds against the next DuckDB (the v2.0
   # pre-release). scripts/build.py skips prerelease validation when it is
@@ -79,7 +79,7 @@ docs:
     belong to applications).
 
     ### Not affiliated with ORCID
-    yorc-duckdb is an independent open-source project. It is not affiliated
+    duckdb-yorc is an independent open-source project. It is not affiliated
     with, endorsed by or sponsored by ORCID, Inc. It does not provide access
     to the ORCID Sandbox or the ORCID Member API, and makes no requests to
     ORCID: it reads ORCID documents and Public Data File archives you already
@@ -140,4 +140,4 @@ docs:
     accepted). On DuckDB v2.0 the file readers become multi-file readers
     (lists of paths, `filename` column, parallel across files).
 
-    Column reference: https://github.com/mgbilby/yorc-duckdb/blob/main/docs/REFERENCE.md
+    Column reference: https://github.com/mgbilby/duckdb-yorc/blob/main/docs/REFERENCE.md

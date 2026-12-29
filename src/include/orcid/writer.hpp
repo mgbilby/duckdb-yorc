@@ -38,7 +38,7 @@ enum class WriteFormat { Xml, Json };
 //! "Crosswalk mode"). Both write the same elements and values and make the same
 //! checks; only the layout differs.
 enum class WriteStyle {
-	//! yorc-duckdb's own layout (the default): XML indented with tabs, JSON
+	//! duckdb-yorc's own layout (the default): XML indented with tabs, JSON
 	//! members in schema order, DEL escaped as \u007f.
 	Native,
 	//! Exactly what yorc-rs's xml::to_string / json::to_string

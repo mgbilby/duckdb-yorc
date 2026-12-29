@@ -1,4 +1,4 @@
-# yorc-duckdb benchmarks and parity
+# duckdb-yorc benchmarks and parity
 
 Timings of the `yorc` extension next to the other implementations of the
 ORCID v3.0 message schema in the yorc family, the libraries
@@ -44,7 +44,7 @@ ns/op (lower is faster); A/B is A's time over B's, so below 1 A is faster.
 | geometric mean, all workloads | | | | | (0.43) | (1.46) |
 | geometric mean, without † | | | | | 1.75 | 4.56 |
 
-`-`: no counterpart. yorc-duckdb writes item documents from rows but has no
+`-`: no counterpart. duckdb-yorc writes item documents from rows but has no
 record writer, so the two record-writing workloads do not apply; ORCID's
 Java library has no iD utility, rows, timeline, diff or dump reader.
 Figures in parentheses include the † workloads and are not claims. Without
@@ -55,7 +55,7 @@ Zig/Rust 0.76 (geometric means; Zig on its own allocator). A later run
 A later run (Rust and Zig both on malloc, no DuckDB leg) gives Rust/Java
 0.67, Zig/Java 0.46 and Zig/Rust 0.52; see the libraries' BENCHMARKS.md.
 
-What the run says about yorc-duckdb, with the caveats below:
+What the run says about duckdb-yorc, with the caveats below:
 
 - Reading the real 1.3 MB record from a file into its 14 section tables
   (`xml_read_record`) takes 0.29 of the time ORCID's Java library takes to
@@ -121,7 +121,7 @@ fixture) to every implementation and compared the outputs class by class:
 section rows, JSON-read rows, written XML and JSON byte for byte, dump
 members, SHA-256, group ids, timelines and changes.
 
-- yorc-duckdb, yorc-rs and yorc-zig were identical in every compared class.
+- duckdb-yorc, yorc-rs and yorc-zig were identical in every compared class.
   The written documents are compared in crosswalk mode
   (`SET orcid_crosswalk = true`), in which the writers emit yorc-rs's layout;
   see [docs/REFERENCE.md](docs/REFERENCE.md), "Crosswalk mode".
@@ -143,13 +143,13 @@ The harness that produced these figures is public:
 programs for Rust, Zig and Java, the SQL leg run in this extension's
 `build/release/duckdb` (`duckdb/bench.py`), timing the workloads above on the
 same inputs, the cross-check that diffs their outputs, the committed results
-of the published runs, and yorc-rs, yorc-zig and yorc-duckdb as submodules
+of the published runs, and yorc-rs, yorc-zig and duckdb-yorc as submodules
 at the commits measured:
 
 ```sh
 git clone --recursive https://github.com/mgbilby/yorc-bench
 cd yorc-bench
-(cd yorc-duckdb && GEN=ninja make release)
+(cd duckdb-yorc && GEN=ninja make release)
 ./run.sh --duckdb --java    # all four (Rust 1.87+, Zig 0.18.0-dev.131+41f885830, JDK 21, Maven)
 ./compare.sh --only rust,zig,duckdb,java
 ```

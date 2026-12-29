@@ -8,7 +8,7 @@ The extension reads and writes ORCID v3.0 documents in both of ORCID's
 formats, XML and JSON. Reading is below; writing (the scalar writers) is in
 [Writing ORCID documents](#writing-orcid-documents).
 
-yorc-duckdb is an independent open-source project, not affiliated with,
+duckdb-yorc is an independent open-source project, not affiliated with,
 endorsed by or sponsored by ORCID, Inc. It does not provide access to the
 ORCID Sandbox or the ORCID Member API, and makes no requests to ORCID: it
 reads ORCID documents and Public Data File archives you already have.
@@ -965,7 +965,7 @@ makes no network calls.
 | `orcid_person_item_to_xml(rec)`, `orcid_person_item_to_json(rec)` | an `address`, `keyword`, `other-name`, `researcher-url` or `external-identifier`, by `rec.kind` |
 | `orcid_group_id_to_xml(rec)`, `orcid_group_id_to_json(rec)` | a `group-id-record` (group-id-3.0.xsd) |
 | `orcid_bulk_works_to_xml(list)`, `orcid_bulk_works_to_json(list)` | a `bulk` of 1 to 100 works (bulk-3.0.xsd; `{"bulk": [{"work": ...}, ...]}`) |
-| each writer above with a trailing `BOOLEAN`: `orcid_work_to_xml(rec, true)`, ..., `orcid_bulk_works_to_json(list, true)` | the same document in yorc-rs's bytes when `true`, in yorc-duckdb's own when `false` ([Crosswalk mode](#crosswalk-mode)) |
+| each writer above with a trailing `BOOLEAN`: `orcid_work_to_xml(rec, true)`, ..., `orcid_bulk_works_to_json(list, true)` | the same document in yorc-rs's bytes when `true`, in duckdb-yorc's own when `false` ([Crosswalk mode](#crosswalk-mode)) |
 | `SET orcid_crosswalk = true` | every writer above emits yorc-rs's bytes ([Crosswalk mode](#crosswalk-mode)); off by default |
 
 All return `VARCHAR`; a NULL argument gives NULL. Each is the set ORCID's
@@ -1133,7 +1133,7 @@ is UTF-8 already; the check covers the core's other callers.)
 
 ### Crosswalk mode
 
-By default the writers use yorc-duckdb's own layout (above). Crosswalk mode
+By default the writers use duckdb-yorc's own layout (above). Crosswalk mode
 writes the same documents in exactly the bytes yorc-rs's document
 writers write for them (`xml::to_string` and `json::to_string` in
 `yorc-rs/src/xml/write.rs` and `src/json.rs`), for documents without
@@ -1189,7 +1189,7 @@ SELECT orcid_person_item_to_xml({'kind': 'keyword', 'value': 'vents', 'put_code'
 SELECT orcid_person_item_to_json({'kind': 'keyword', 'value': 'vents', 'put_code': 7}, false);  -- the default layout
 ```
 
-**Item documents only.** yorc-duckdb's writers write one item, or a bulk
+**Item documents only.** duckdb-yorc's writers write one item, or a bulk
 of works, and never write the fields ORCID sets itself (source, created and
 last-modified dates, `path`, `display-index`, normalized external ids, a
 work's `country/@visibility`), in either mode. yorc-rs's `to_string`

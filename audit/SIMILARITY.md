@@ -1,4 +1,4 @@
-# Similarity audit: yorc-duckdb vs other ORCID and XML software
+# Similarity audit: duckdb-yorc vs other ORCID and XML software
 
 **Status: not yet measured (TODO).** This file fixes the method so that the
 measurement, when it is run, answers a precise question. Until then the
@@ -62,6 +62,6 @@ model.
 
 `audit/tools/similarity_check.py` does not exist yet. It is to be written
 with the Python 3 standard library only, and to take
-`--repo /path/to/yorc-duckdb --clones /path/to/clones` the way the marc21
+`--repo /path/to/duckdb-yorc --clones /path/to/clones` the way the marc21
 tool does. Writing and running it is a maintainer step. It needs network
 access for the clones, and the clones are not committed.

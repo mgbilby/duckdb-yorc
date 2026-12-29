@@ -1,4 +1,4 @@
-# yorc-duckdb: Architecture
+# duckdb-yorc: Architecture
 
 Reads and writes ORCID v3.0 XML and JSON, inside DuckDB: documents become
 relational tables, and rows become ORCID documents again. Clients
@@ -99,4 +99,4 @@ duckdb/, extension-ci-tools/   submodules pinned to v1.5.6
    sample item type (XML and JSON), bulk works. (No validators or `COPY ... TO` formats:
    the extension does not provide access to the ORCID Member API.)
 4. Corpus tests on a 5,000-record Public Data File sample (local, not CI).
-5. Publish at github.com/mgbilby/yorc-duckdb and submit to duckdb/community-extensions.
+5. Publish at github.com/mgbilby/duckdb-yorc and submit to duckdb/community-extensions.

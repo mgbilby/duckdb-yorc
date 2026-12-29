@@ -5,7 +5,7 @@
 #
 #   scripts/crosswalk_diff.sh [STEM.FMT ...]     e.g. bulk-work-3.0.json
 #
-# Run from yorc-duckdb/. Writes into a temporary directory; prints unified diffs
+# Run from duckdb-yorc/. Writes into a temporary directory; prints unified diffs
 # (the shell adds one final newline, so a last-line-only difference is noise).
 set -euo pipefail
 # the shell built with the extension (same DuckDB); not $DUCKDB, which may be another version

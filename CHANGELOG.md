@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to yorc-duckdb. Versions follow [Semantic Versioning](https://semver.org/);
+All notable changes to duckdb-yorc. Versions follow [Semantic Versioning](https://semver.org/);
 the version is set in `description.yml` (`extension.version`) and
 `CMakeLists.txt` (`project(... VERSION ...)`), and the release tag is `v<version>`
 (`scripts/check_version.sh` checks that they agree). A build from the tagged
@@ -27,7 +27,7 @@ was needed: every API difference between v1.5.6 and v2.0 is shimmed in
 First release. Built and tested against DuckDB v1.5.6; the source also builds
 against the DuckDB v2.0 pre-release (`docs/DUCKDB2.md`). Reads and writes
 ORCID v3.0 XML and JSON. No access to the ORCID Sandbox or the ORCID Member
-API, and no requests to ORCID. yorc-duckdb is an independent open-source
+API, and no requests to ORCID. duckdb-yorc is an independent open-source
 project, not affiliated with, endorsed by or sponsored by ORCID, Inc.
 
 ### Tables (each as `orcid_<section>(path)`, `orcid_<section>_xml(xml)` and `orcid_<section>_json(json)`)
@@ -188,4 +188,4 @@ project, not affiliated with, endorsed by or sponsored by ORCID, Inc.
   every fixture-runnable recipe (`orcid_recipes.test`) and task bundle (`orcid_tasks.test`),
   and standalone core checks (`make core_test`).
 
-[0.1.0]: https://github.com/mgbilby/yorc-duckdb/releases/tag/v0.1.0
+[0.1.0]: https://github.com/mgbilby/duckdb-yorc/releases/tag/v0.1.0

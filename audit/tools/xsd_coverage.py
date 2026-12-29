@@ -1,4 +1,4 @@
-"""XSD name coverage of yorc-duckdb's sections and writers (docs/COVERAGE.md).
+"""XSD name coverage of duckdb-yorc's sections and writers (docs/COVERAGE.md).
 
 Reads the vendored ORCID message schema (reference/orcid-model/**/*.xsd), the
 extraction tables in src/core/sections.cpp and the writer templates in

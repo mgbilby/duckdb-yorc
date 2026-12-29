@@ -103,7 +103,7 @@ the earlier columns do not move (as with `peer_reviews`' 36th column,
 `subject_translated_name_language`). yorc-rs's `rows` has the same
 columns in the same positions for the 14 sections it shares
 (`tests/samples.rs`, `schema_matches_yorc_duckdb`), and so has yorc-zig's
-`rows` (`src/rows.zig`, "schema matches yorc-duckdb"); the
+`rows` (`src/rows.zig`, "schema matches duckdb-yorc"); the
 cross-implementation check compares all three ([BENCHMARKS.md](../BENCHMARKS.md#parity)).
 
 | section | # | column | type | path (relative to the item) | width before → after |

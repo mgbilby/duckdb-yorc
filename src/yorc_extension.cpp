@@ -1676,7 +1676,7 @@ static void LoadInternal(ExtensionLoader &loader) {
 
 	OrcidAddBooleanSetting(loader, CROSSWALK_SETTING,
 	                       "orcid writers: emit exactly the XML / JSON bytes of yorc-rs's document writers (the "
-	                       "crosswalk format shared with yorc-zig) instead of yorc-duckdb's own layout; a writer's "
+	                       "crosswalk format shared with yorc-zig) instead of duckdb-yorc's own layout; a writer's "
 	                       "trailing BOOLEAN argument wins over it",
 	                       false);
 	RegisterWriters(loader, std::make_index_sequence<WRITER_COUNT> {});

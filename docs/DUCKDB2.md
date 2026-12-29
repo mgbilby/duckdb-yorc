@@ -1,4 +1,4 @@
-# yorc-duckdb on DuckDB v2.0
+# duckdb-yorc on DuckDB v2.0
 
 **Extension 0.2.0:** built and released against **DuckDB v2.0.0**
 (submodules, CI workflow and `description.yml` all agree); DuckDB v1.5.6
@@ -63,7 +63,7 @@ DuckDB `v2.0.0` (the release): the extension builds, `make test` and
 
 1. Run the **Build against DuckDB v2.0 pre-release (manual)** job
    (`workflow_dispatch` on `.github/workflows/MainDistributionPipeline.yml`,
-   e.g. `gh workflow run MainDistributionPipeline.yml -R mgbilby/yorc-duckdb`).
+   e.g. `gh workflow run MainDistributionPipeline.yml -R mgbilby/duckdb-yorc`).
    It pairs the `v2.0-cyanoptera` branches of duckdb and extension-ci-tools;
    if the ci-tools branch lags behind, use `main` for both `@` and
    `ci_tools_version`, as community-extensions' `build_next.yml` has done.

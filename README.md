@@ -1,17 +1,17 @@
-# yorc-duckdb: Cultivate your research identity and networks
+# duckdb-yorc: Cultivate your research identity and networks
 
 The `yorc` DuckDB extension: ORCID records for DuckDB.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![GitHub Release](https://img.shields.io/github/v/release/mgbilby/yorc-duckdb)
-![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/mgbilby/yorc-duckdb/.github%2Fworkflows%2FMainDistributionPipeline.yml)
+![GitHub Release](https://img.shields.io/github/v/release/mgbilby/duckdb-yorc)
+![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/mgbilby/duckdb-yorc/.github%2Fworkflows%2FMainDistributionPipeline.yml)
 [![DuckDB](https://img.shields.io/static/v1?label=duckdb&message=v2.0.1&color=blue)](https://github.com/duckdb/duckdb/releases)
 [![Community downloads per week](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcommunity-extensions.duckdb.org%2Fdownloads-last-week.json&query=%24.yorc&label=downloads%2Fweek&color=brightgreen)](https://duckdb.org/community_extensions/download_metrics)
-[![Total downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmgbilby%2Fyorc-duckdb%2Fmain%2Fstats%2Ftotal-downloads.json&query=%24.yorc&label=downloads%2Ftotal&color=blue)](https://duckdb.org/community_extensions/download_metrics)
+[![Total downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmgbilby%2Fduckdb-yorc%2Fmain%2Fstats%2Ftotal-downloads.json&query=%24.yorc&label=downloads%2Ftotal&color=blue)](https://duckdb.org/community_extensions/download_metrics)
 
 ## Not affiliated with ORCID
 
-yorc-duckdb is an independent open-source project. It is not affiliated with,
+duckdb-yorc is an independent open-source project. It is not affiliated with,
 endorsed by or sponsored by ORCID, Inc. It does not provide access to the
 ORCID Sandbox or the ORCID Member API, and makes no requests to ORCID: it
 reads ORCID documents and Public Data File archives you already have.
@@ -181,7 +181,7 @@ example a column through a lateral join. The record sections accept a full
 |---|---|
 | `orcid_<writer>_to_xml(rec)` / `orcid_<writer>_to_json(rec)` for `work`, `funding`, `affiliation`, `peer_review`, `research_resource`, `person_item`, `group_id` | one item as an ORCID v3.0 document; `rec` is a STRUCT of the reader's columns, plus `LIST(STRUCT)` fields for external ids, contributors and resource items |
 | `orcid_bulk_works_to_xml(list)` / `orcid_bulk_works_to_json(list)` | a bulk document of 1 to 100 works |
-| `SET orcid_crosswalk = true`, or a trailing `true` (`orcid_work_to_xml(rec, true)`) | crosswalk mode, off by default: the writers emit exactly yorc-rs's (and yorc-zig's) XML and JSON bytes instead of yorc-duckdb's own layout ([REFERENCE.md](docs/REFERENCE.md#crosswalk-mode)) |
+| `SET orcid_crosswalk = true`, or a trailing `true` (`orcid_work_to_xml(rec, true)`) | crosswalk mode, off by default: the writers emit exactly yorc-rs's (and yorc-zig's) XML and JSON bytes instead of duckdb-yorc's own layout ([REFERENCE.md](docs/REFERENCE.md#crosswalk-mode)) |
 
 The file readers and `orcid_documents` take these named parameters: `members` (glob
 over archive member paths, default every `.xml` and `.json` member), `max_records` (stop after this
@@ -229,8 +229,8 @@ needed (`vcpkg.json` lists none).
 DuckDB and its extension build system are git submodules. Clone with them:
 
 ```sh
-git clone --recurse-submodules https://github.com/mgbilby/yorc-duckdb
-cd yorc-duckdb
+git clone --recurse-submodules https://github.com/mgbilby/duckdb-yorc
+cd duckdb-yorc
 # or, in an existing clone:
 git submodule update --init --recursive
 ```

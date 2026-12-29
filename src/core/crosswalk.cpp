@@ -1,6 +1,6 @@
 // The crosswalk emitter: the writers' output tree (orcid/write_tree.hpp) laid
 // out exactly as yorc-rs writes the same item document, so that
-// yorc-duckdb, yorc-rs and yorc-zig can be compared byte for byte
+// duckdb-yorc, yorc-rs and yorc-zig can be compared byte for byte
 // (docs/REFERENCE.md, "Crosswalk mode"; cross-implementation review #5).
 //
 // The contract is yorc-rs's (yorc-rs/src/xml/write.rs and
