@@ -2,6 +2,7 @@
 
 The `yorc` DuckDB extension: ORCID records for DuckDB.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23623029.svg)](https://doi.org/10.5281/zenodo.23623029)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![GitHub Release](https://img.shields.io/github/v/release/mgbilby/duckdb-yorc)
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/mgbilby/duckdb-yorc/.github%2Fworkflows%2FMainDistributionPipeline.yml)
